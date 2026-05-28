@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Liste de lecture YouTube - Rio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-light">
+    <div class="container my-4">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-4">
+            <h1 class="mb-1">Liste de lecture YouTube</h1>
+            <p class="text-muted mb-0">Projet réalisé par Rio</p>
+          </div>
+          <form id="formulaire-video" class="bg-white p-4 rounded shadow-sm">
+            <div class="mb-3">
+              <label for="nom-video" class="form-label">Nom</label>
+              <input
+                type="text"
+                id="nom-video"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="url-video" class="form-label">URL</label>
+              <input
+                type="text"
+                id="url-video"
+                class="form-control"
+                required
+                placeholder="https://www.youtube.com/watch?v=..."
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Durée (hh:mm:ss)</label>
+              <div class="d-flex gap-1 align-items-center">
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  id="heures"
+                  min="0"
+                  max="99"
+                  placeholder="hh"
+                  style="max-width: 80px"
+                  required
+                />
+                <span>:</span>
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  id="minutes"
+                  min="0"
+                  max="59"
+                  placeholder="mm"
+                  style="max-width: 80px"
+                  required
+                />
+                <span>:</span>
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  id="secondes"
+                  min="0"
+                  max="59"
+                  placeholder="ss"
+                  style="max-width: 80px"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-check form-switch mb-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="video-favori"
+              />
+              <label class="form-check-label" for="video-favori"
+                >Favori ?</label
+              >
+            </div>
+            <div class="d-flex justify-content-between">
+              <button
+                type="button"
+                id="bouton-annuler"
+                class="btn btn-outline-danger"
+              >
+                Annuler
+              </button>
+              <button type="submit" class="btn btn-danger">Ajouter</button>
+            </div>
+          </form>
+        </div>
+        <div class="col-md-6">
+          <iframe
+            id="lecteur-video"
+            class="w-100 rounded border mt-2"
+            height="315"
+            srcdoc="<div class='d-flex align-items-center justify-content-center h-100 text-center p-3'><p class='m-0'>Aucune vidéo sélectionnée. Cliquez sur Lire pour démarrer une vidéo.</p></div>"
+            frameborder="0"
+            allowfullscreen
+          >
+          </iframe>
+          <p id="titre-video-actuelle" class="text-center fst-italic"></p>
+        </div>
+      </div>
+      <hr class="my-4" />
+      <ul id="liste-videos" class="list-group"></ul>
+      <p id="duree-totale" class="text-center mt-2 fw-bold">
+        Durée totale : 0s
+      </p>
+    </div>
+
+    <div
+      id="conteneur-alertes"
+      class="position-fixed top-0 end-0 p-3"
+      style="z-index: 1055"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

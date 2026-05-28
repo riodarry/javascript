@@ -1,0 +1,29 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+th,
+td {
+  border: 1px solid black;
+  text-align: left;
+}
+
+.supMoyenne {
+  color: green;
+  font-weight: bold;
+}
+
+.infMoyenne {
+  color: red;
+  font-weight: bold;
+}
+
+p {
+  font-size: 18px;
+}
+
+.erreur {
+  color: red;
+  font-weight: bold;
+}

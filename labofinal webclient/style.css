@@ -1,0 +1,11 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+#liste-videos li {
+  padding: 10px;
+}
+
+#lecteur-video {
+  min-height: 315px;
+}

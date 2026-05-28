@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestionnaire de Tâches</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Gestionnaire de Tâches</h1>
+
+  <div class="formulaire">
+    <input type="text" id="inp-nom" placeholder="Nom de la tâche" />
+    <select id="sel-priorite">
+      <option value="">— Priorité —</option>
+      <option value="urgente">Urgente</option>
+      <option value="haute">Haute</option>
+      <option value="normale">Normale</option>
+      <option value="basse">Basse</option>
+    </select>
+    <button id="btn-ajouter">Ajouter</button>
+  </div>
+
+  <p id="msg-vide">Aucune tâche.</p>
+
+  <table id="tableau" style="display:none">
+    <thead>
+      <tr>
+        <th>Complétée</th>
+        <th>Nom</th>
+        <th>Priorité</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>

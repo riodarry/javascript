@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+  </Folder>
+  <Project Path="projects/ShaliExpress/ShaliExpress.vcxproj" Id="24848a54-06cb-48c6-b18b-7449a1340920" />
+</Solution>

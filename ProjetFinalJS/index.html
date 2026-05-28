@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste de lecture YouTube - Rio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ma liste de lecture YouTube</h1>
+        <p>Projet CRUDL réalisé par Rio</p>
+    </header>
+
+    <main>
+
+        <section id="lecteur-section">
+            <h2>Vidéo en cours</h2>
+
+            <iframe 
+                id="lecteur-video"
+                srcdoc="<p style='text-align:center; font-family:Arial;'>Sélectionnez une vidéo pour commencer la lecture.</p>"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+            <p id="video-active">Aucune vidéo sélectionnée.</p>
+        </section>
+
+        <section id="formulaire-section">
+            <h2 id="titre-formulaire">Ajouter une vidéo</h2>
+
+            <form id="formulaire-video">
+
+                <div>
+                    <label for="nom">Nom de la vidéo</label>
+                    <input type="text" id="nom" placeholder="Ex: Cours JavaScript">
+                    <small id="erreur-nom"></small>
+                </div>
+
+                <div>
+                    <label for="url">URL YouTube</label>
+                    <input type="text" id="url" placeholder="https://www.youtube.com/watch?v=...">
+                    <small id="erreur-url"></small>
+                </div>
+
+                <div>
+                    <label for="duree">Durée</label>
+                    <input type="text" id="duree" placeholder="hh:mm:ss">
+                    <small id="erreur-duree"></small>
+                </div>
+
+                <div>
+                    <label>
+                        <input type="checkbox" id="favori">
+                        Favori
+                    </label>
+                </div>
+
+                <div class="boutons-formulaire">
+                    <button type="submit" id="btn-confirmer">Ajouter</button>
+                    <button type="button" id="btn-annuler">Annuler</button>
+                </div>
+
+                <p id="message-formulaire"></p>
+
+            </form>
+        </section>
+
+        <section id="liste-section">
+            <h2>Liste des vidéos</h2>
+
+            <p id="liste-vide">La liste est vide.</p>
+
+            <table id="table-videos">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>URL</th>
+                        <th>Durée</th>
+                        <th>Favori</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="corps-table">
+                    <!-- Les vidéos seront ajoutées ici avec JavaScript -->
+                </tbody>
+            </table>
+
+            <p id="duree-totale">Durée totale : 00:00:00</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Application CRUDL - Web client</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

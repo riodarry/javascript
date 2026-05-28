@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List CRUDL</title>
+    <link rel="stylesheet" href="styles.css" />
+
+  </head>
+  <body>
+    <main class="app">
+      <section class="todo-panel" aria-labelledby="app-title">
+        <header class="app-header">
+          <div>
+            <p class="eyebrow">CRUDL avec template et evenements</p>
+            <h1 id="app-title">Todo List</h1>
+          </div>
+          <div class="counter" aria-live="polite">
+            <strong id="task-count">0</strong>
+            <span>tache(s)</span>
+          </div>
+        </header>
+
+        <form class="task-form" id="task-form">
+          <label for="task-name">Entrer votre texte</label>
+          <div class="form-row">
+            <input
+              id="task-name"
+              name="taskName"
+              type="text"
+              placeholder="Entrer votre texte"
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Ajouter</button>
+          </div>
+        </form>
+
+        <section class="toolbar" aria-label="Actions de liste">
+          <label for="status-filter">Lister par etat</label>
+          <select id="status-filter">
+            <option value="tous">Toutes les taches</option>
+            <option value="en-cours">En cours</option>
+            <option value="complete">Complete</option>
+            <option value="non-complete">Non complete</option>
+            <option value="termine">Termine</option>
+          </select>
+        </section>
+
+        <div class="table-wrapper">
+          <table class="task-table" aria-label="Liste des taches">
+            <thead>
+              <tr>
+                <th>Termine</th>
+                <th>Nom</th>
+                <th>Etat</th>
+                <th>Priorite</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="task-list"></tbody>
+          </table>
+        </div>
+
+        <p class="empty-state" id="empty-state">Aucune tache pour le moment.</p>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <tr class="task-row">
+        <td>
+          <input class="task-check" type="checkbox" aria-label="Marquer termine" />
+        </td>
+        <td>
+          <input class="task-title-input" type="text" aria-label="Modifier le nom" />
+        </td>
+        <td>
+          <select class="task-status" aria-label="Etat de la tache">
+            <option value="en-cours">En cours</option>
+            <option value="complete">Complete</option>
+            <option value="non-complete">Non complete</option>
+            <option value="termine">Termine</option>
+          </select>
+        </td>
+        <td>
+          <select class="task-priority" aria-label="Priorite de la tache">
+            <option value="faible">Faible</option>
+            <option value="moyenne">Moyenne</option>
+            <option value="haute">Haute</option>
+          </select>
+        </td>
+        <td>
+          <button class="delete-task" type="button">Supprimer</button>
+        </td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
